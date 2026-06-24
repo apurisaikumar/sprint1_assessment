@@ -1,17 +1,9 @@
-from src.exceptions import InvalidFileException
+from src.logger import LoggerManager
 
+logger = LoggerManager.get_logger()
 
-def validate_file(file_path: str) -> None:
-    """
-    Validate the provided file path.
-    """
-    if not file_path:
-        raise InvalidFileException("File path cannot be empty")
+logger.info("Application Started")
 
+logger.warning("This is a warning message")
 
-try:
-    validate_file("")
-except InvalidFileException as error:
-    print(f"Error: {error}")
-finally:
-    print("Validation completed.")
+logger.error("This is an error message")
