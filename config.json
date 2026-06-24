@@ -1,4 +1,5 @@
 {
-    "database": "test.db",
-    "log_level": "INFO"
+    "database_path": "project.db",
+    "log_level": "INFO",
+    "output_directory": "outputs"
 }

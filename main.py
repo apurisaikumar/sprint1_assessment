@@ -1,61 +1,26 @@
-import pandas as pd
+from src.config import ConfigManager
 
-from src.writer import DataWriter
-
-# CSV Test
-
-csv_data = pd.DataFrame(
-    {
-        "id": [1, 2],
-        "name": [
-            "Saikumar",
-            "OpenAI"
-        ]
-    }
+config = ConfigManager.from_file(
+    "config.json"
 )
 
-csv_writer = DataWriter(
-    "outputs/output.csv"
+print(
+    "Database:",
+    config.get_value(
+        "database_path"
+    )
 )
 
-csv_writer.save_csv(
-    csv_data
+print(
+    "Log Level:",
+    config.get_value(
+        "log_level"
+    )
 )
 
-# JSON Test
-
-json_writer = DataWriter(
-    "outputs/output.json"
+print(
+    "Output Directory:",
+    config.get_value(
+        "output_directory"
+    )
 )
-
-json_writer.save_json(
-    {
-        "name": "Saikumar",
-        "role": "AI/ML Engineer"
-    }
-)
-
-# TXT Test
-
-txt_writer = DataWriter(
-    "outputs/output.txt"
-)
-
-txt_writer.save_txt(
-    "Sprint 1 completed successfully"
-)
-
-# Pickle Test
-
-pickle_writer = DataWriter(
-    "outputs/output.pkl"
-)
-
-pickle_writer.save_pickle(
-    {
-        "project": "Sprint 1",
-        "status": "Completed"
-    }
-)
-
-print("All files written successfully.")
