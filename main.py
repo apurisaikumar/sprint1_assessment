@@ -1,34 +1,61 @@
-from src.loader import DataLoader
+import pandas as pd
 
-print("\nCSV DATA")
-print("-" * 40)
+from src.writer import DataWriter
 
-csv_loader = DataLoader(
-    "sample_data/sample.csv"
+# CSV Test
+
+csv_data = pd.DataFrame(
+    {
+        "id": [1, 2],
+        "name": [
+            "Saikumar",
+            "OpenAI"
+        ]
+    }
 )
 
-print(
-    csv_loader.load_file()
+csv_writer = DataWriter(
+    "outputs/output.csv"
 )
 
-print("\nJSON DATA")
-print("-" * 40)
-
-json_loader = DataLoader(
-    "sample_data/sample.json"
+csv_writer.save_csv(
+    csv_data
 )
 
-print(
-    json_loader.load_file()
+# JSON Test
+
+json_writer = DataWriter(
+    "outputs/output.json"
 )
 
-print("\nTXT DATA")
-print("-" * 40)
-
-txt_loader = DataLoader(
-    "sample_data/sample.txt"
+json_writer.save_json(
+    {
+        "name": "Saikumar",
+        "role": "AI/ML Engineer"
+    }
 )
 
-print(
-    txt_loader.load_file()
+# TXT Test
+
+txt_writer = DataWriter(
+    "outputs/output.txt"
 )
+
+txt_writer.save_txt(
+    "Sprint 1 completed successfully"
+)
+
+# Pickle Test
+
+pickle_writer = DataWriter(
+    "outputs/output.pkl"
+)
+
+pickle_writer.save_pickle(
+    {
+        "project": "Sprint 1",
+        "status": "Completed"
+    }
+)
+
+print("All files written successfully.")
