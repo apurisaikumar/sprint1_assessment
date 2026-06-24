@@ -1,9 +1,11 @@
-from src.logger import LoggerManager
+from src.utils import (
+    generate_timestamp,
+    validate_path
+)
 
-logger = LoggerManager.get_logger()
+print(generate_timestamp())
 
-logger.info("Application Started")
-
-logger.warning("This is a warning message")
-
-logger.error("This is an error message")
+try:
+    validate_path("sample.csv")
+except Exception as error:
+    print(error)
