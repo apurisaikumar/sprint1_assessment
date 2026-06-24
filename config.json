@@ -1,0 +1,4 @@
+{
+    "database": "test.db",
+    "log_level": "INFO"
+}
