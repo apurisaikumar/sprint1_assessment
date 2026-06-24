@@ -1,11 +1,34 @@
-from src.utils import (
-    generate_timestamp,
-    validate_path
+from src.loader import DataLoader
+
+print("\nCSV DATA")
+print("-" * 40)
+
+csv_loader = DataLoader(
+    "sample_data/sample.csv"
 )
 
-print(generate_timestamp())
+print(
+    csv_loader.load_file()
+)
 
-try:
-    validate_path("sample.csv")
-except Exception as error:
-    print(error)
+print("\nJSON DATA")
+print("-" * 40)
+
+json_loader = DataLoader(
+    "sample_data/sample.json"
+)
+
+print(
+    json_loader.load_file()
+)
+
+print("\nTXT DATA")
+print("-" * 40)
+
+txt_loader = DataLoader(
+    "sample_data/sample.txt"
+)
+
+print(
+    txt_loader.load_file()
+)
