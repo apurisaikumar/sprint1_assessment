@@ -1,0 +1,15 @@
+__pycache__/
+
+*.pyc
+
+logs/*.log
+
+outputs/*.csv
+outputs/*.json
+outputs/*.pkl
+
+venv/
+
+.idea/
+
+.vscode/
