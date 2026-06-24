@@ -1,38 +1,23 @@
 """
-Custom exception classes for the Sprint 1 project.
-
-This module contains all application-specific exceptions used across
-the project to improve error handling and debugging.
+Custom exception classes.
 """
 
 
 class InvalidFileException(Exception):
-    """
-    Raised when the provided file path is invalid.
-    """
-
+    """Raised when file path is invalid."""
     pass
 
 
 class UnsupportedFileFormatException(Exception):
-    """
-    Raised when the file format is not supported.
-    """
-
+    """Raised when file format is unsupported."""
     pass
 
 
 class DatabaseConnectionException(Exception):
-    """
-    Raised when a database connection cannot be established.
-    """
-
+    """Raised when database connection fails."""
     pass
 
 
 class ConfigurationException(Exception):
-    """
-    Raised when configuration data is missing or invalid.
-    """
-
+    """Raised when configuration is invalid."""
     pass
